@@ -1,0 +1,94 @@
+/* VOICE: caderno de contas de quem trabalha por conta própria no Ceará: direto, caloroso, sem aperreio.
+   IDEA: a orla de Fortaleza; o faturamento é a jangada, o teto do MEI é o farol.
+   PICTURE: cena do mar em largura total, jangada navegando até o farol, pedras vermelhas depois dele.
+   COLOUR and TYPE: cal, mar fundo e raso, sol, urucum, mandacaru, tinta azul-noite; Alfa Slab One + Figtree.
+   LAYOUT: cabeçalho com logo, número do ano, cena do mar, depois resumo do mês ao lado do formulário. */
+:root{color-scheme:light dark;
+--cal:light-dark(#F6F8F7,#0C1A22);--papel:light-dark(#fff,#12242E);--ink:light-dark(#16252E,#E9F1F3);--mute:light-dark(#4E6370,#9DB3BE);
+--mar:light-dark(#0F5E8C,#4FA3D1);--fundo:#0F5E8C;--raso:#1E9AA8;--sky:light-dark(#CFEAF0,#0F2A38);--sol:#F2B705;
+--urucum:light-dark(#C8481B,#FF7A4D);--verde:light-dark(#2F6B3A,#6FC17F);--linha:light-dark(#D6E0E3,#24404D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cal);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.slab{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(32px,4.5vw,56px) 0}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 18px;border:1.5px solid var(--linha);background:var(--papel);cursor:pointer;border-radius:999px;font-weight:600}
+button.pri{background:var(--fundo);border-color:var(--fundo);color:#fff}
+button.lnk{border:0;background:none;color:var(--mar);text-decoration:underline;padding:0 6px;border-radius:6px}
+button:focus-visible,input:focus-visible,select:focus-visible,.col:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+input,select{min-height:46px;width:100%;padding:8px 12px;border:1.5px solid var(--linha);border-radius:10px;background:var(--papel)}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* cabeçalho */
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:18px}
+.brand{display:flex;align-items:center;gap:12px}.brand svg{flex:none}
+.brand b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:24px;line-height:1}
+.brand small{display:block;color:var(--mute);font-size:13px}
+.nav{display:flex;align-items:center;gap:4px;background:var(--papel);border:1.5px solid var(--linha);border-radius:999px;padding:3px}
+.nav button{border:0;width:42px;padding:0;min-height:42px}.nav b{min-width:9.2em;text-align:center;font-weight:700}
+/* herói */
+.hero{padding-top:clamp(12px,2vw,24px)}
+.ano{font-size:15px;color:var(--mute);margin:0}
+.big{font-size:clamp(46px,8vw,84px);margin:4px 0 10px;white-space:nowrap}
+.msg{font-size:17px;max-width:62ch;margin:0}.msg b{font-weight:700}
+.prog{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--urucum) 12%,var(--papel));border:1.5px solid color-mix(in srgb,var(--urucum) 45%,transparent);max-width:70ch;font-size:15px}
+.sea{position:relative;height:clamp(230px,30vw,320px);margin-top:22px}
+.sea>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.boat{animation:bob 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(4px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.boat{animation:none}}
+/* mês + formulário */
+.duo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ledger{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.ledger li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:13px 0;border-bottom:1px solid var(--linha)}
+.ledger span{font-weight:600}.ledger b{font-size:20px;text-align:right}.ledger em{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--mute)}
+.ledger li.total{border-bottom:2px solid var(--ink)}.ledger li.total b{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:26px}
+.in{color:var(--mar)}.out{color:var(--urucum)}.pl{color:var(--ink)}.ok{color:var(--verde)}
+form.add{background:var(--papel);border:1.5px solid var(--linha);border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.add .full{grid-column:1/-1}
+.seg{display:flex;background:var(--cal);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:none;min-height:40px;padding:0 8px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--papel)}
+/* gráfico */
+.chartband{background:var(--papel);border-block:1.5px solid var(--linha)}
+.legend{display:flex;gap:20px;font-size:14px;margin:0 0 14px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;height:210px;align-items:end;border-bottom:2px solid var(--ink)}
+.col{display:flex;gap:3px;align-items:end;height:100%;cursor:pointer;padding:6px 3px 0;border:0;background:none;border-radius:8px 8px 0 0;min-height:0}
+.col i{flex:1;background:var(--mar);min-height:2px;border-radius:4px 4px 0 0}.col i+i{background:var(--urucum)}.col.on{background:var(--cal)}
+.mlab{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;font-size:13px;color:var(--mute);text-align:center;margin-top:6px}.mlab .on{color:var(--ink);font-weight:700}
+/* lista */
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}.tools>div{flex:1 1 200px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px}
+td{border-bottom:1px solid var(--linha);padding:10px 6px;vertical-align:middle}td.v{text-align:right}
+.tag{font-size:13px;color:var(--mute)}
+.empty{padding:32px 20px;text-align:center;background:var(--papel);border:1.5px dashed var(--linha);border-radius:18px}
+.sum{font-size:14px;color:var(--mute);text-align:right;margin:10px 0 0}
+/* reservas */
+.potes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,36px)}
+.pote h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:21px;margin:0 0 4px}
+.pote p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.agua{height:16px;border-radius:999px;background:var(--linha);overflow:hidden;margin:8px 0 6px}.agua i{display:block;height:100%;background:var(--raso);border-radius:999px}
+.agua.cheio i{background:var(--verde)}
+.note{font-size:14px;color:var(--mute)}
+/* DAS */
+.dasband{background:var(--papel);border-top:1.5px solid var(--linha)}
+.das{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin:18px 0}
+.das label{display:flex;gap:10px;align-items:center;min-height:56px;padding:8px 12px;border:1.5px solid var(--linha);border-radius:12px;font-weight:600;margin:0;cursor:pointer;background:var(--cal)}
+.das input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--verde)}
+.das small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.das .pago{border-color:color-mix(in srgb,var(--verde) 50%,transparent)}.das .late{border-color:var(--urucum)}.das .late small{color:var(--urucum)}
+.dasn{background:var(--cal);border-radius:14px;padding:14px 16px;max-width:70ch}
+.foot{font-size:13px;color:var(--mute);max-width:80ch;margin-top:18px}
+/* avisos */
+.demo{background:var(--sol);color:#16252E;padding:10px 0}.demo .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.demo button{background:#16252E;color:#fff;border:0;min-height:38px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--papel);padding:10px 12px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;z-index:9;max-width:92vw;font-weight:600}
+.toast[hidden]{display:none}.toast button{background:none;color:inherit;border-color:currentColor;min-height:36px}
+.status{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--linha)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}td.v{text-align:start}
+.fields,form.add{grid-template-columns:1fr}.chart,.mlab{gap:2px}.chart{height:160px}.mlab{font-size:11px}.nav b{min-width:8em}}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sem Aperreio</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo/cordel-icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="demo" id="demoBar" hidden><div class="wrap"><span><b>Modo exemplo:</b> números inventados para você conhecer o app. Nada é salvo.</span><button id="demoOff">Sair do exemplo</button></div></div>
+
+<header class="wrap top">
+  <div class="brand">
+    <svg width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#E8D3A9"/><polygon points="46,20 54,20 50,8" fill="#16252E" transform="rotate(0 50 50)"/><polygon points="46,20 54,20 50,8" fill="#16252E" transform="rotate(45 50 50)"/><polygon points="46,20 54,20 50,8" fill="#16252E" transform="rotate(90 50 50)"/><polygon points="46,20 54,20 50,8" fill="#16252E" transform="rotate(135 50 50)"/><polygon points="46,20 54,20 50,8" fill="#16252E" transform="rotate(180 50 50)"/><polygon points="46,20 54,20 50,8" fill="#16252E" transform="rotate(225 50 50)"/><polygon points="46,20 54,20 50,8" fill="#16252E" transform="rotate(270 50 50)"/><polygon points="46,20 54,20 50,8" fill="#16252E" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="27" fill="#16252E"/><path d="M59 39 Q50 33 43 38 Q38 43 45 48 L55 52 Q62 56 57 62 Q50 67 40 61" fill="none" stroke="#F2B705" stroke-width="5" stroke-linecap="round"/><path d="M50 31 L50 69" stroke="#F2B705" stroke-width="4" stroke-linecap="round"/></svg>
+    <div><b>Sem Aperreio</b><small>Finanças do MEI, de rocha.</small></div>
+  </div>
+  <div class="nav"><button id="prev" aria-label="Mês anterior">‹</button><b id="mesLabel"></b><button id="next" aria-label="Próximo mês">›</button></div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="ano" id="anoLabel"></p>
+    <div class="big slab num" id="fatAno">R$ 0</div>
+    <p class="msg" id="limMsg"></p>
+    <div class="prog" id="progMsg" hidden></div>
+  </div>
+  <div class="sea" id="sea"><svg id="seaSvg" role="img" aria-label=""></svg></div>
+</section>
+
+<section class="band"><div class="wrap duo">
+  <div>
+    <h2 id="mesTitle">O mês</h2>
+    <p class="lead">Quanto entrou, quanto saiu e quanto ficou no caixa.</p>
+    <ul class="ledger" id="ledger"></ul>
+  </div>
+  <form class="add" id="addForm" autocomplete="off">
+    <h2 class="full">Anotar lançamento</h2>
+    <div class="seg full" role="group" aria-label="Tipo de lançamento">
+      <button type="button" data-tipo="entrada" aria-pressed="true">Entrada</button>
+      <button type="button" data-tipo="saida" aria-pressed="false">Saída</button>
+      <button type="button" data-tipo="prolabore" aria-pressed="false">Pró-labore</button>
+    </div>
+    <div><label for="fValor">Valor (R$)</label><input id="fValor" inputmode="decimal" placeholder="150,00" required></div>
+    <div><label for="fData">Data</label><input id="fData" type="date" required></div>
+    <div class="full"><label for="fCat">Categoria</label><select id="fCat"></select></div>
+    <div class="full"><label for="fDesc">Cliente ou descrição</label><input id="fDesc" maxlength="80" placeholder="Formatação do notebook do Seu Raimundo"></div>
+    <button class="pri full" type="submit">Anotar</button>
+    <p class="status full" id="status" style="margin:0">Carregando seus dados…</p>
+  </form>
+</div></section>
+
+<section class="band chartband"><div class="wrap">
+  <h2 id="anoTitle">O ano</h2>
+  <p class="lead">Toque num mês para ver os lançamentos dele.</p>
+  <div class="legend"><span><i style="background:var(--mar)"></i>Entradas</span><span><i style="background:var(--urucum)"></i>Saídas</span></div>
+  <div class="chart" id="chart"></div><div class="mlab" id="mlab"></div>
+</div></section>
+
+<section class="band" id="lancamentos"><div class="wrap">
+  <h2 id="listTitle">Lançamentos</h2>
+  <div class="tools">
+    <div><label for="fltPer">Período</label><select id="fltPer"><option value="mes">Mês selecionado</option><option value="ano">Ano inteiro</option><option value="tudo">Tudo</option></select></div>
+    <div><label for="fltBusca">Buscar</label><input id="fltBusca" placeholder="Cliente ou categoria"></div>
+    <button id="copyCsv">Copiar para planilha</button>
+  </div>
+  <div id="lista"></div>
+</div></section>
+
+<section class="band" style="border-top:1.5px solid var(--linha)"><div class="wrap">
+  <h2>Pró-labore e reservas</h2>
+  <p class="lead">Seu salário fixo e os dois potes que seguram as pontas quando o mês vem fraco.</p>
+  <div class="potes">
+    <div class="pote"><h3>Seu salário</h3><p>Transferido todo mês da conta PJ para a pessoal.</p>
+      <div class="fields"><div><label for="cProLabore">Pró-labore (R$)</label><input id="cProLabore" data-cfg="proLabore" inputmode="decimal"></div><div><label for="cCusto">Custo de vida (R$)</label><input id="cCusto" data-cfg="custoVida" inputmode="decimal"></div></div>
+      <div id="plBox"></div></div>
+    <div class="pote"><h3>Reserva pessoal</h3><p>Para viver sem aperreio se o trabalho parar.</p>
+      <div class="fields"><div><label for="cMeses">Meta em meses</label><input id="cMeses" data-cfg="metaMeses" inputmode="numeric"></div><div><label for="cResP">Já guardado (R$)</label><input id="cResP" data-cfg="reservaPessoal" inputmode="decimal"></div></div>
+      <div id="resPBox"></div></div>
+    <div class="pote"><h3>Caixa da empresa</h3><p>Para trocar ferramenta, comprar peça e pagar curso.</p>
+      <div class="fields"><div><label for="cMetaCx">Meta (R$)</label><input id="cMetaCx" data-cfg="metaCaixa" inputmode="decimal"></div><div><label for="cCx">Saldo na conta PJ (R$)</label><input id="cCx" data-cfg="caixaEmpresa" inputmode="decimal"></div></div>
+      <div id="cxBox"></div></div>
+  </div>
+</div></section>
+
+<section class="band dasband"><div class="wrap">
+  <h2 id="dasTitle">Guias do DAS</h2>
+  <p class="lead">Marque cada guia quando pagar. Elas vencem todo dia 20 do mês seguinte.</p>
+  <div class="fields" style="max-width:300px;grid-template-columns:1fr"><div><label for="cDas">Valor do seu DAS (R$)</label><input id="cDas" data-cfg="das" inputmode="decimal"></div></div>
+  <div class="das" id="das"></div>
+  <div class="dasn" id="dasn"></div>
+  <p class="foot">Teto do MEI: R$ 81 mil até 2026, R$ 110 mil em 2027 e R$ 140 mil a partir de 2028 (Lei Complementar 238/2026). Passando até 20% do teto, você segue MEI até dezembro e paga DAS complementar; acima disso, o desenquadramento volta a janeiro. Decisões importantes, confirme com um contador.</p>
+</div></section>
+
+<div class="toast" id="toast" hidden role="status"><span id="toastMsg"></span><button id="toastBtn" hidden>Desfazer</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>
