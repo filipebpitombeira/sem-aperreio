@@ -1,5 +1,7 @@
 # Sem Aperreio
 
+**▶ [Teste a demo online](https://filipebpitombeira.github.io/sem-aperreio/)** (use o *modo exemplo* para carregar dados de exemplo)
+
 🇺🇸 [Read in English](README.md)
 
 Finanças do MEI sem aperreio.

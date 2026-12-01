@@ -4,6 +4,8 @@
 
 # Sem Aperreio
 
+**▶ [Try the live demo](https://filipebpitombeira.github.io/sem-aperreio/)** (click *demo mode* to load sample data)
+
 🇧🇷 [Leia em português](README.pt-BR.md)
 
 **Small-business finances, worry-free.** *"Sem aperreio"* is Northeast Brazilian slang for "no hassle".
